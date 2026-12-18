@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <title>Lanternfall Duel</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="title-screen" class="screen">
+      <div class="title-lantern" aria-hidden="true"></div>
+      <p class="title-eyebrow">A duel by lantern light</p>
+      <h1 class="title-logo">Lanternfall <span>Duel</span></h1>
+      <p class="title-tagline">Outplay the Keeper. Snuff the other lantern before your own goes dark.</p>
+
+      <section class="how-to" aria-label="How to play">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>20 life</b> each. Draw 1 a turn; mana refills and grows by 1, up to <b>8</b>. Hand holds <b>7</b>.</li>
+          <li>Play creatures onto your row (max <b>5</b>). They wake next turn — unless they have <b>Swift</b>.</li>
+          <li>Cast spells by clicking a target. Attack by clicking a ready creature, then an enemy creature or the Keeper.</li>
+          <li><b>Guard</b> must be attacked first. <b>Drain</b> heals your hero for damage dealt.</li>
+        </ul>
+      </section>
+
+      <div class="title-record">
+        <span class="record-label">Lantern record</span>
+        <span id="record-wins">0</span> wins <span class="record-dot">·</span> <span id="record-losses">0</span> losses
+      </div>
+
+      <button id="start-btn" class="btn-primary" type="button">Start Duel</button>
+      <p class="title-hint"><kbd>Space</kbd> end turn · <kbd>1</kbd>–<kbd>7</kbd> pick card · <kbd>Esc</kbd> cancel · <kbd>M</kbd> mute</p>
+    </div>
+
+    <main id="table" class="screen" aria-label="Game table">
+      <header class="hud hud-opponent">
+        <div id="opp-portrait" class="portrait opponent-portrait" title="The Keeper">
+          <div class="portrait-face" aria-hidden="true"></div>
+          <div class="portrait-info">
+            <span class="portrait-name">The Keeper</span>
+            <span class="life-total"><span id="opp-life">20</span><small> life</small></span>
+          </div>
+        </div>
+        <div id="opp-mana" class="mana-pool" aria-label="Opponent mana"></div>
+        <div class="deck-pile opponent-deck">
+          <span class="deck-glyph" aria-hidden="true"></span>
+          <span id="opp-deck" class="deck-count">0</span>
+          <small>deck</small>
+        </div>
+        <div id="opp-hand" class="hand opp-hand" aria-label="Opponent hand"></div>
+        <span id="opp-hand-count" class="hand-count">0</span>
+      </header>
+
+      <section id="opp-board" class="board-row opponent-board" aria-label="Opponent creatures"></section>
+
+      <div class="center-lane">
+        <div id="turn-banner" class="turn-banner" aria-live="polite">Your turn</div>
+        <div id="combat-log" class="combat-log" aria-live="polite"></div>
+      </div>
+
+      <section id="player-board" class="board-row player-board" aria-label="Your creatures"></section>
+
+      <footer class="hud hud-player">
+        <div id="player-portrait" class="portrait player-portrait" title="You">
+          <div class="portrait-face" aria-hidden="true"></div>
+          <div class="portrait-info">
+            <span class="portrait-name">You</span>
+            <span class="life-total"><span id="player-life">20</span><small> life</small></span>
+          </div>
+        </div>
+        <div id="player-mana" class="mana-pool" aria-label="Your mana"></div>
+        <div class="deck-pile player-deck">
+          <span class="deck-glyph" aria-hidden="true"></span>
+          <span id="player-deck" class="deck-count">0</span>
+          <small>deck</small>
+        </div>
+        <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+        <button id="end-turn-btn" class="btn-end-turn" type="button">End Turn <kbd>Space</kbd></button>
+      </footer>
+
+      <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+
+      <div id="banner-layer" class="banner-layer" aria-live="polite"></div>
+
+      <aside id="result-panel" class="result-panel" hidden>
+        <p id="result-eyebrow" class="result-eyebrow">The lantern holds</p>
+        <h2 id="result-title" class="result-title">Victory</h2>
+        <p id="result-flavour" class="result-flavour"></p>
+        <dl id="result-stats" class="result-stats"></dl>
+        <button id="play-again-btn" class="btn-primary" type="button">Play Again</button>
+      </aside>
+    </main>
+
+    <button id="mute-btn" class="mute-btn" type="button" aria-label="Toggle sound" title="Mute (M)">Sound On</button>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
